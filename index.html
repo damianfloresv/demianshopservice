@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demian's service shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --paper: #f5f1ea;
+            --card: #ffffff;
+            --ink: #1b1b1b;
+            --muted: #6b6760;
+            --line: #1b1b1b;
+            --soft-line: #d9d2c5;
+            --accent: #0f766e;
+            --accent-dark: #0b5953;
+            --highlight: #ffd84d;
+            --wa: #25d366;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            min-height: 100vh;
+            padding-bottom: 90px;
+        }
+
+        header {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2.5rem 1.25rem 1.5rem;
+            border-bottom: 3px solid var(--line);
+        }
+
+        .brand-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.2rem, 7vw, 4rem);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -1.5px;
+            text-transform: uppercase;
+        }
+
+        .brand-title span {
+            background: var(--highlight);
+            padding: 0 0.25em;
+        }
+
+        .controls-wrapper {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--paper);
+            border-bottom: 1px solid var(--soft-line);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .controls-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .search-box { width: 100%; }
+
+        .search-input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            background: var(--card);
+            border: 2px solid var(--line);
+            border-radius: 0;
+            color: var(--ink);
+            font-size: 1rem;
+            outline: none;
+            box-shadow: 4px 4px 0 var(--line);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .search-input:focus { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--accent); border-color: var(--accent); }
+        .search-input::placeholder { color: var(--muted); }
+
+        .categories-scroll {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 2px;
+        }
+        .categories-scroll::-webkit-scrollbar { display: none; }
+
+        .cat-btn {
+            background: transparent;
+            border: 2px solid var(--line);
+            color: var(--ink);
+            padding: 0.5rem 1.1rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .cat-btn:hover { background: var(--highlight); }
+        .cat-btn.active { background: var(--ink); color: var(--paper); }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+
+        .featured-banner {
+            background: var(--accent);
+            color: #fff;
+            border: 3px solid var(--line);
+            box-shadow: 6px 6px 0 var(--line);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .featured-banner h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; margin-bottom: 0.25rem; }
+        .featured-banner p { opacity: 0.9; font-size: 0.95rem; }
+        .banner-old { text-decoration: line-through; opacity: 0.8; margin-top: 0.5rem; }
+        .banner-save { font-weight: 700; margin-top: 0.25rem; }
+        .banner-right { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+        .banner-price { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 700; }
+        .banner-price small { font-size: 0.85rem; font-weight: 400; opacity: 0.85; }
+        .banner-btn {
+            background: var(--highlight);
+            color: var(--ink);
+            border: 2px solid var(--line);
+            padding: 0.7rem 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.15s ease;
+        }
+        .banner-btn:hover { transform: translate(-2px, -2px); }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: var(--card);
+            border: 2px solid var(--line);
+            box-shadow: 6px 6px 0 var(--line);
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1rem;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .product-card:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--line); }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .brand-name { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+
+        .card-tag { font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem; border: 2px solid var(--line); }
+        .tag-seguidores { background: #bde0fe; }
+        .tag-cuentas { background: #ffd6a5; }
+        .tag-perfiles { background: #caffbf; }
+        .tag-arabes { background: #ffd84d; }
+        .tag-freefire { background: #ffadad; }
+        .tag-otros { background: #e0e0e0; }
+        .tag-europeos { background: #cdb4db; }
+
+        .product-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; line-height: 1.2; margin-bottom: 1rem; }
+
+        .price-list { display: flex; flex-direction: column; }
+        .card-warning { background: var(--highlight); border: 2px solid var(--line); padding: 0.4rem 0.7rem; margin: -0.4rem 0 0.9rem; font-size: 0.85rem; font-weight: 700; }
+        .card-intro { font-size: 0.9rem; color: var(--muted); margin: -0.4rem 0 0.8rem; line-height: 1.5; }
+        .card-note { margin-top: 0.9rem; padding-top: 0.75rem; border-top: 2px solid var(--line); font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+        .price-note { margin-top: 0.8rem; font-size: 0.9rem; font-weight: 700; }
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed var(--soft-line);
+            font-size: 0.95rem;
+        }
+        .price-item:last-child { border-bottom: none; }
+        .price-label { color: var(--ink); }
+        .price-value { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--accent-dark); white-space: nowrap; }
+
+        .btn-order {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--wa);
+            color: var(--ink);
+            border: 2px solid var(--line);
+            padding: 0.85rem 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.15s ease;
+        }
+        .btn-order:hover { background: var(--highlight); }
+        .btn-order span { display: inline-flex; align-items: center; gap: 0.5rem; }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--muted);
+            grid-column: 1 / -1;
+            display: none;
+            border: 2px dashed var(--soft-line);
+        }
+        .empty-state h3 { font-family: 'Space Grotesk', sans-serif; color: var(--ink); margin-bottom: 0.4rem; }
+
+        .floating-contact {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            z-index: 200;
+            background: var(--wa);
+            color: var(--ink);
+            border: 2px solid var(--line);
+            box-shadow: 4px 4px 0 var(--line);
+            padding: 0.8rem 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .floating-contact:hover { background: var(--highlight); }
+
+        @media (max-width: 480px) {
+            .products-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="brand-title"><span>Demian's</span> service shop</h1>
+        <p class="price-note">Todos los precios son en MXN</p>
+    </header>
+
+    <div class="controls-wrapper">
+        <div class="controls-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" class="search-input" placeholder="Buscar plataforma, seguidores..." onkeyup="filterProducts()">
+            </div>
+            <div class="categories-scroll" id="categoryFilters">
+                <button class="cat-btn active" onclick="setCategory('all', this)">Todo</button>
+                <button class="cat-btn" onclick="setCategory('seguidores', this)">Seguidores</button>
+                <button class="cat-btn" onclick="setCategory('cuentas', this)">Cuentas Completas</button>
+                <button class="cat-btn" onclick="setCategory('perfiles', this)">Perfiles Digitales</button>
+                <button class="cat-btn" onclick="setCategory('freefire', this)">Free Fire</button>
+                <button class="cat-btn" onclick="setCategory('otros', this)">Otros</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- Banner Oferta Combo -->
+        <div class="featured-banner" id="comboBanner">
+            <div>
+                <h3>Oferta exclusiva de combo</h3>
+                <p>Pase Booyah + 20 Cajas Evo</p>
+                <p class="banner-old">Precio en el juego: ~$258 MXN</p>
+                <p class="banner-save">Te ahorras más de $100 MXN comprando conmigo</p>
+            </div>
+            <div class="banner-right">
+                <span class="banner-price"><small>Precio contigo</small><br>$150 <small>MXN</small></span>
+                <a href="https://wa.me/526864303072?text=Me%20interesa%20el%20Combo%20Pase%20Booyah%20%2B%2020%20Cajas%20Evo" target="_blank" class="banner-btn">
+                    <i class="fa-brands fa-whatsapp"></i> Pedir Combo
+                </a>
+            </div>
+        </div>
+
+        <!-- Catalogo -->
+        <div id="catalogGrid" class="products-grid">
+
+            <!-- SEGUIDORES INSTAGRAM -->
+            <div class="product-card" data-cat="seguidores" data-search="instagram seguidores internacionales 1000 2000 3000 4000 5000 10000 20000 30000 50000 100000">
+                <div>
+                    <div class="card-header">
+                        <span class="brand-name">Instagram</span>
+                        <span class="card-tag tag-seguidores">Redes Sociales</span>
+                    </div>
+                    <h3 class="product-title">Seguidores Internacionales Instagram</h3>
+                    <div class="price-list">
+                        <div class="price-item"><span class="price-label">1,000 seguidores</span><span class="price-value">$130</span></div>
+                        <div class="price-item"><span class="price-label">2,000 seguidores</span><span class="price-value">$200</span></div>
+                        <div class="price-item"><span class="price-label">3,000 seguidores</span><span class="price-value">$315</span></div>
+                        <div class="price-item"><span class="price-label">5,000 seguidores</span><span class="price-value">$475</span></div>
+                        <div class="price-item"><span class="price-label">10,000 seguidores</span><span class="price-value">$500</span></div>
+                        <div class="price-item"><span class="price-label">20,000 seguidores</span><span class="price-value">$1,300</span></div>
+                        <div class="price-item"><span class="price-label">30,000 seguidores</span><span class="price-value">$1,800</span></div>
+                        <div class="price-item"><span class="price-label">50,000 seguidores</span><span class="price-value">$3,400</span></div>
+                        <div class="price-item"><span class="price-label">100,000 seguidores</span><span class="price-value">$3,600</span></div>
+                    </div>
+                </div>
+                <div>
+                    <a href="https://wa.me/526864303072?text=Me%20interesan%20los%20Seguidores%20de%20Instagram" target="_blank" class="btn-order">
+                        <span><i class="fa-brands fa-whatsapp"></i> Pedir Paquete</span><strong>$130+</strong>
+                    </a>
+                </div>
+            </div>
+            <!-- PERFILES DIGITALES STREAMING (VIX, NETFLIX, SPOTIFY, CANVA, ETC) -->
+            <div class="product-card" data-cat="perfiles" data-search="vix vix premium netflix disney prime max universal paramount crunchyroll viki apple youtube spotify canva capcut duolingo game pass vpn">
+                <div>
+                    <div class="card-header">
+                        <span class="brand-name">Streaming & Apps</span>
+                        <span class="card-tag tag-perfiles">Perfiles Digitales</span>
+                    </div>
+                    <h3 class="product-title">Perfiles Digitales & Streaming</h3>
+                    <div class="price-list">
+                        <div class="price-item"><span class="price-label">ViX 1 Mes</span><span class="price-value">$10</span></div>
+                        <div class="price-item"><span class="price-label">ViX 3 Meses</span><span class="price-value">$20</span></div>
+                        <div class="price-item"><span class="price-label">ViX 12 Meses</span><span class="price-value">$35</span></div>
+                        <div class="price-item"><span class="price-label">Netflix 1 Mes</span><span class="price-value">$75</span></div>
+                        <div class="price-item"><span class="price-label">Disney+ 1 Mes</span><span class="price-value">$25</span></div>
+                        <div class="price-item"><span class="price-label">Prime Video 1 Mes</span><span class="price-value">$25</span></div>
+                        <div class="price-item"><span class="price-label">MAX Platino 1 Mes</span><span class="price-value">$25</span></div>
+                        <div class="price-item"><span class="price-label">Spotify Premium 1 Mes</span><span class="price-value">$75</span></div>
+                        <div class="price-item"><span class="price-label">Canva Pro 1 Mes</span><span class="price-value">$20</span></div>
+                        <div class="price-item"><span class="price-label">CapCut Pro 1 Mes</span><span class="price-value">$90</span></div>
+                    </div>
+                </div>
+                <div>
+                    <a href="https://wa.me/526864303072?text=Me%20interesa%20un%20Perfil%20Digital" target="_blank" class="btn-order">
+                        <span><i class="fa-brands fa-whatsapp"></i> Solicitar Perfil</span><strong>$10+</strong>
+                    </a>
+                </div>
+            </div>
+            <!-- CUENTAS COMPLETAS -->
+            <div class="product-card" data-cat="cuentas" data-search="cuentas completas netflix disney prime crunchyroll vix apple tv youtube familiar">
+                <div>
+                    <div class="card-header">
+                        <span class="brand-name">Streaming &amp; Apps</span>
+                        <span class="card-tag tag-cuentas">Cuentas Completas</span>
+                    </div>
+                    <h3 class="product-title">Cuentas Completas</h3>
+                    <div class="price-list">
+                        <div class="price-item"><span class="price-label">Netflix</span><span class="price-value">$280</span></div>
+                        <div class="price-item"><span class="price-label">Disney+</span><span class="price-value">$100</span></div>
+                        <div class="price-item"><span class="price-label">Prime Video</span><span class="price-value">$80</span></div>
+                        <div class="price-item"><span class="price-label">Crunchyroll</span><span class="price-value">$75</span></div>
+                        <div class="price-item"><span class="price-label">Crunchyroll 2 meses</span><span class="price-value">$135</span></div>
+                        <div class="price-item"><span class="price-label">ViX 1 mes</span><span class="price-value">$30</span></div>
+                        <div class="price-item"><span class="price-label">ViX 2 meses</span><span class="price-value">$50</span></div>
+                        <div class="price-item"><span class="price-label">ViX 12 meses</span><span class="price-value">$120</span></div>
+                        <div class="price-item"><span class="price-label">Apple TV+ 3 meses</span><span class="price-value">$120</span></div>
+                        <div class="price-item"><span class="price-label">YouTube Familiar 1 mes</span><span class="price-value">$70</span></div>
+                    </div>
+                </div>
+                <div>
+                    <a href="https://wa.me/526864303072?text=Me%20interesa%20una%20Cuenta%20Completa" target="_blank" class="btn-order">
+                        <span><i class="fa-brands fa-whatsapp"></i> Solicitar Cuenta</span><strong>$30+</strong>
+                    </a>
+                </div>
+            </div>
+
+
+            <!-- FREE FIRE: Fragmentos Evo Universal (Sueltos) -->
+            <div class="product-card" data-cat="freefire" data-search="free fire fragmentos evo universal sueltos diamantes">
+                <div>
+                    <div class="card-header">
+                        <span class="brand-name">Free Fire</span>
+                        <span class="card-tag tag-freefire">Free Fire</span>
+                    </div>
+                    <h3 class="product-title">Fragmentos Evo Universal (Sueltos)</h3>
+                    <div class="price-list">
+                        <div class="price-item"><span class="price-label">50 fragmentos</span><span class="price-value">$85</span></div>
+                        <div class="price-item"><span class="price-label">100 fragmentos</span><span class="price-value">$165</span></div>
+                        <div class="price-item"><span class="price-label">200 fragmentos</span><span class="price-value">$300</span></div>
+                        <div class="price-item"><span class="price-label">500 fragmentos</span><span class="price-value">$710</span></div>
+                        <div class="price-item"><span class="price-label">2,000 fragmentos</span><span class="price-value">$2,500</span></div>
+                    </div>
+                    <p class="card-note">Requisito: ID del jugador.<br>Verifica que el ID sea correcto antes de realizar tu pedido.</p>
+                </div>
+                <div>
+                    <a href="https://wa.me/526864303072?text=Me%20interesan%20los%20Fragmentos%20Evo%20Sueltos%20de%20Free%20Fire" t
