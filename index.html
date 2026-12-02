@@ -1,398 +1,400 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Demian's service shop</title>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --paper: #f5f1ea;
-            --card: #ffffff;
-            --ink: #1b1b1b;
-            --muted: #6b6760;
-            --line: #1b1b1b;
-            --soft-line: #d9d2c5;
-            --accent: #0f766e;
-            --accent-dark: #0b5953;
-            --highlight: #ffd84d;
-            --wa: #25d366;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background: var(--paper);
-            color: var(--ink);
-            min-height: 100vh;
-            padding-bottom: 90px;
-        }
-
-        header {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 2.5rem 1.25rem 1.5rem;
-            border-bottom: 3px solid var(--line);
-        }
-
-        .brand-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(2.2rem, 7vw, 4rem);
-            font-weight: 700;
-            line-height: 1;
-            letter-spacing: -1.5px;
-            text-transform: uppercase;
-        }
-
-        .brand-title span {
-            background: var(--highlight);
-            padding: 0 0.25em;
-        }
-
-        .controls-wrapper {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: var(--paper);
-            border-bottom: 1px solid var(--soft-line);
-            padding: 1rem 1.25rem;
-            margin-bottom: 1.75rem;
-        }
-
-        .controls-container {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 0.9rem;
-        }
-
-        .search-box { width: 100%; }
-
-        .search-input {
-            width: 100%;
-            padding: 0.9rem 1rem;
-            background: var(--card);
-            border: 2px solid var(--line);
-            border-radius: 0;
-            color: var(--ink);
-            font-size: 1rem;
-            outline: none;
-            box-shadow: 4px 4px 0 var(--line);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-
-        .search-input:focus { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--accent); border-color: var(--accent); }
-        .search-input::placeholder { color: var(--muted); }
-
-        .categories-scroll {
-            display: flex;
-            gap: 0.5rem;
-            overflow-x: auto;
-            scrollbar-width: none;
-            padding: 2px;
-        }
-        .categories-scroll::-webkit-scrollbar { display: none; }
-
-        .cat-btn {
-            background: transparent;
-            border: 2px solid var(--line);
-            color: var(--ink);
-            padding: 0.5rem 1.1rem;
-            font-size: 0.9rem;
-            font-weight: 700;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-        .cat-btn:hover { background: var(--highlight); }
-        .cat-btn.active { background: var(--ink); color: var(--paper); }
-
-        .container { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
-
-        .featured-banner {
-            background: var(--accent);
-            color: #fff;
-            border: 3px solid var(--line);
-            box-shadow: 6px 6px 0 var(--line);
-            padding: 1.5rem;
-            margin-bottom: 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-        .featured-banner h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; margin-bottom: 0.25rem; }
-        .featured-banner p { opacity: 0.9; font-size: 0.95rem; }
-        .banner-old { text-decoration: line-through; opacity: 0.8; margin-top: 0.5rem; }
-        .banner-save { font-weight: 700; margin-top: 0.25rem; }
-        .banner-right { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-        .banner-price { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 700; }
-        .banner-price small { font-size: 0.85rem; font-weight: 400; opacity: 0.85; }
-        .banner-btn {
-            background: var(--highlight);
-            color: var(--ink);
-            border: 2px solid var(--line);
-            padding: 0.7rem 1.2rem;
-            font-weight: 700;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: transform 0.15s ease;
-        }
-        .banner-btn:hover { transform: translate(-2px, -2px); }
-
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .product-card {
-            background: var(--card);
-            border: 2px solid var(--line);
-            box-shadow: 6px 6px 0 var(--line);
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 1rem;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-        .product-card:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--line); }
-
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.5rem;
-            margin-bottom: 0.75rem;
-        }
-        .brand-name { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
-
-        .card-tag { font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem; border: 2px solid var(--line); }
-        .tag-seguidores { background: #bde0fe; }
-        .tag-cuentas { background: #ffd6a5; }
-        .tag-perfiles { background: #caffbf; }
-        .tag-arabes { background: #ffd84d; }
-        .tag-freefire { background: #ffadad; }
-        .tag-otros { background: #e0e0e0; }
-        .tag-europeos { background: #cdb4db; }
-
-        .product-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; line-height: 1.2; margin-bottom: 1rem; }
-
-        .price-list { display: flex; flex-direction: column; }
-        .card-warning { background: var(--highlight); border: 2px solid var(--line); padding: 0.4rem 0.7rem; margin: -0.4rem 0 0.9rem; font-size: 0.85rem; font-weight: 700; }
-        .card-intro { font-size: 0.9rem; color: var(--muted); margin: -0.4rem 0 0.8rem; line-height: 1.5; }
-        .card-note { margin-top: 0.9rem; padding-top: 0.75rem; border-top: 2px solid var(--line); font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
-        .price-note { margin-top: 0.8rem; font-size: 0.9rem; font-weight: 700; }
-        .price-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 1rem;
-            padding: 0.5rem 0;
-            border-bottom: 1px dashed var(--soft-line);
-            font-size: 0.95rem;
-        }
-        .price-item:last-child { border-bottom: none; }
-        .price-label { color: var(--ink); }
-        .price-value { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--accent-dark); white-space: nowrap; }
-
-        .btn-order {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--wa);
-            color: var(--ink);
-            border: 2px solid var(--line);
-            padding: 0.85rem 1rem;
-            font-weight: 700;
-            text-decoration: none;
-            transition: background 0.15s ease;
-        }
-        .btn-order:hover { background: var(--highlight); }
-        .btn-order span { display: inline-flex; align-items: center; gap: 0.5rem; }
-
-        .empty-state {
-            text-align: center;
-            padding: 3rem 1rem;
-            color: var(--muted);
-            grid-column: 1 / -1;
-            display: none;
-            border: 2px dashed var(--soft-line);
-        }
-        .empty-state h3 { font-family: 'Space Grotesk', sans-serif; color: var(--ink); margin-bottom: 0.4rem; }
-
-        .floating-contact {
-            position: fixed;
-            bottom: 1.25rem;
-            right: 1.25rem;
-            z-index: 200;
-            background: var(--wa);
-            color: var(--ink);
-            border: 2px solid var(--line);
-            box-shadow: 4px 4px 0 var(--line);
-            padding: 0.8rem 1.2rem;
-            font-weight: 700;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-        .floating-contact:hover { background: var(--highlight); }
-
-        @media (max-width: 480px) {
-            .products-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demian’s service shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+:root{--bg:#fafafa;--fg:#0a0a0a;--mut:#5c5c5c;--card:rgba(255,255,255,.7);--bd:rgba(0,0,0,.13);--a:#0a0a0a;--b:#4a4a4a;--c:#8c8c8c;--d:#2a2a2a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050505;--fg:#fafafa;--mut:#9a9a9a;--card:rgba(255,255,255,.05);--bd:rgba(255,255,255,.14);--a:#fff;--b:#b5b5b5;--c:#7a7a7a;--d:#d8d8d8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#050505;--fg:#fafafa;--mut:#9a9a9a;--card:rgba(255,255,255,.05);--bd:rgba(255,255,255,.14);--a:#fff;--b:#b5b5b5;--c:#7a7a7a;--d:#d8d8d8;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:'Sora',system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden;line-height:1.5;transition:background .4s,color .4s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.16;animation:fl 18s ease-in-out infinite}
+.b1{width:50vmax;height:50vmax;background:var(--a);top:-15vmax;left:-12vmax}
+.b2{width:40vmax;height:40vmax;background:var(--c);bottom:-12vmax;right:-10vmax;animation-delay:-6s}
+.b3{width:26vmax;height:26vmax;background:var(--b);top:45%;left:40%;opacity:.1;animation-delay:-10s}
+@keyframes fl{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(6vmax,4vmax) scale(1.12)}66%{transform:translate(-4vmax,7vmax) scale(.92)}}
+.grid{position:absolute;inset:0;background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:54px 54px;-webkit-mask-image:radial-gradient(ellipse at center,#000 15%,transparent 72%);mask-image:radial-gradient(ellipse at center,#000 15%,transparent 72%)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#glow{position:fixed;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,var(--fg),transparent 65%);opacity:.08;pointer-events:none;z-index:-1;left:50%;top:30%}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--c),var(--fg),var(--c));z-index:40}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px auto 0;max-width:1120px;width:calc(100% - 24px);padding:9px 14px 9px 20px;border:1px solid var(--bd);border-radius:999px;background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.logo{font-weight:800;letter-spacing:-.02em}
+.logo span{color:var(--mut)}
+.nr{display:flex;gap:8px;align-items:center}
+.tg{border:1px solid var(--bd);background:transparent;color:var(--fg);font:inherit;font-size:.8rem;padding:8px 14px;border-radius:999px;cursor:pointer;transition:transform .2s}
+.tg:hover{transform:scale(1.07)}
+.wa{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--bg);font-weight:600;font-size:.85rem;padding:9px 16px;border-radius:999px;background:linear-gradient(90deg,var(--a),var(--b));transition:transform .2s,box-shadow .3s}
+.wa:hover{transform:translateY(-2px);box-shadow:0 10px 26px -8px var(--c)}
+.wa svg,.fab svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.aviso{max-width:1120px;width:calc(100% - 24px);margin:12px auto 0;padding:12px 20px;border:1px solid var(--fg);border-radius:18px;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-align:center;font-size:.85rem;color:var(--mut);animation:av 3s ease-in-out infinite}
+.aviso b{color:var(--fg)}.aviso a{color:var(--fg);font-weight:600;white-space:nowrap}
+@keyframes av{50%{box-shadow:0 0 24px -6px var(--c)}}
+section{max-width:1120px;margin:0 auto;padding:0 16px}
+.hero{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:center;gap:30px;padding:70px 16px 30px;min-height:78vh}
+.tag{display:inline-block;padding:6px 14px;border:1px solid var(--bd);border-radius:999px;background:var(--card);font-size:.78rem;color:var(--mut);margin-bottom:20px}
+.tag i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--fg);margin-right:8px;animation:pl 1.6s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 var(--fg)}100%{box-shadow:0 0 0 10px transparent}}
+h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.02;letter-spacing:-.04em;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--c),var(--b),var(--d),var(--a));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:300% 0}}
+.sub{color:var(--mut);margin:18px 0 26px;max-width:480px}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font:inherit;font-weight:600;text-decoration:none;color:var(--bg);border:0;cursor:pointer;background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 10px 30px -12px var(--c);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 34px -10px var(--c)}
+.scene{perspective:900px;width:210px;height:210px;margin:40px auto;position:relative}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:rot 16s linear infinite}
+.scene:hover .cube{animation-duration:5s}
+.fc{--ib:var(--fg);position:absolute;inset:0;display:grid;place-items:center;color:var(--bg);border:1px solid var(--bd);background:linear-gradient(135deg,var(--a),var(--b));box-shadow:inset 0 0 40px rgba(128,128,128,.3)}
+.fc svg{width:70px;height:70px}
+.fc:nth-child(1){transform:translateZ(105px)}.fc:nth-child(2){transform:rotateY(90deg) translateZ(105px);background:linear-gradient(135deg,var(--b),var(--a))}
+.fc:nth-child(3){transform:rotateY(180deg) translateZ(105px)}.fc:nth-child(4){transform:rotateY(-90deg) translateZ(105px);background:linear-gradient(135deg,var(--b),var(--a))}
+.fc:nth-child(5){transform:rotateX(90deg) translateZ(105px)}.fc:nth-child(6){transform:rotateX(-90deg) translateZ(105px);background:linear-gradient(135deg,var(--b),var(--a))}
+@keyframes rot{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+.ring{position:absolute;inset:-46px;border-radius:50%;border:2px solid transparent;border-top-color:var(--fg);border-bottom-color:var(--c);transform:rotateX(72deg);animation:rg 7s linear infinite}
+.ring.r2{inset:-80px;border-top-color:var(--c);border-bottom-color:var(--fg);animation-duration:11s;animation-direction:reverse}
+@keyframes rg{to{transform:rotateX(72deg) rotateZ(360deg)}}
+.mq{overflow:hidden;border-block:1px solid var(--bd);background:var(--card);padding:13px 0;margin:20px 0 50px;white-space:nowrap}
+.mq div{display:inline-block;animation:mq 26s linear infinite;color:var(--mut);letter-spacing:.2em;font-size:.78rem}
+.mq b{color:var(--fg);margin:0 20px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.cs{perspective:1800px;margin-bottom:26px;touch-action:pan-y}
+.prism{position:relative;width:100%;height:520px;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.combo{position:absolute;inset:0;padding:34px;border-radius:30px;overflow:hidden;color:var(--bg);background:var(--fg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fi{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:center;gap:20px}
+.combo .ic{background:var(--bg);color:var(--fg);--ib:var(--bg)}
+.inc{list-style:none;padding:0;margin:12px 0;display:flex;flex-direction:column;gap:8px}
+.inc li{display:flex;align-items:center;gap:10px;font-size:.92rem}
+.cd{display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:60px}
+.cdb{width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--fg);font:inherit;font-size:1.3rem;cursor:pointer;transition:transform .2s}
+.cdb:hover{transform:scale(1.12)}
+.dot{width:10px;height:10px;border-radius:99px;border:0;background:var(--c);opacity:.5;cursor:pointer;transition:width .35s,opacity .35s,background .35s}
+.dot.on{width:32px;background:var(--fg);opacity:1}
+.combo::after{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent 70%,rgba(128,128,128,.4),transparent);animation:rg2 8s linear infinite;pointer-events:none}
+@keyframes rg2{to{transform:rotate(360deg)}}
+.combo>*{position:relative;z-index:1}
+.combo small{letter-spacing:.2em;font-size:.72rem;opacity:.75}
+.combo h2{font-size:clamp(1.5rem,4vw,2.3rem);margin:6px 0;letter-spacing:-.02em}
+.old{text-decoration:line-through;opacity:.65;font-size:.95rem}
+.big{font-size:2.6rem;font-weight:800;margin:4px 0 14px}
+.combo .btn{background:var(--bg);color:var(--fg);box-shadow:none}
+.coinw{perspective:700px;display:grid;place-items:center}
+.coin{width:150px;height:150px;position:relative;transform-style:preserve-3d;animation:fp 5s linear infinite}
+.cf{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;color:var(--fg);font-weight:800;font-size:2rem;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:4px solid var(--bg);background:conic-gradient(from 200deg,var(--bg),var(--c),var(--bg),var(--c),var(--bg));box-shadow:0 0 50px rgba(128,128,128,.5)}
+.cf svg{width:70px;height:70px}
+.cf.bk{transform:rotateY(180deg)}
+@keyframes fp{to{transform:rotateY(360deg)}}
+.tools{display:flex;flex-direction:column;gap:16px;margin-bottom:34px}
+.sr{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 20px;border:1px solid var(--bd);border-radius:999px;background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.sr:focus-within{box-shadow:0 0 0 2px var(--fg)}
+.sr input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--fg);font:inherit;padding:10px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--fg);font:inherit;font-size:.85rem;padding:9px 18px;border-radius:999px;cursor:pointer;transition:transform .2s}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{color:var(--bg);border-color:transparent;background:linear-gradient(90deg,var(--a),var(--b))}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px;margin-bottom:40px}
+.card{position:relative;display:flex;flex-direction:column;padding:22px;border:1px solid var(--bd);border-radius:26px;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transform:translateY(36px);transition:opacity .7s,transform .7s,box-shadow .3s}
+.card.in{opacity:1;transform:none}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 55%,var(--a),var(--c),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .4s;animation:sp 4s linear infinite;pointer-events:none}
+@keyframes sp{to{--ang:360deg}}
+.card:hover{box-shadow:0 26px 50px -28px var(--fg)}.card:hover::before{opacity:1}
+.hd{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.ic{--ib:var(--fg);flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--fg);color:var(--bg)}
+.ic svg{width:19px;height:19px}
+.cut{stroke:var(--ib);fill:none;stroke-width:1.7}.cutf{fill:var(--ib);stroke:none}
+.ico{position:relative;width:56px;height:56px;border-radius:18px;animation:bob 5s ease-in-out infinite}
+.ico svg{width:32px;height:32px}
+.ico::after{content:"";position:absolute;inset:-6px;border-radius:22px;border:2px dashed var(--c);opacity:.7;animation:rg2 9s linear infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(6deg)}}
+.hd small{color:var(--mut);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.hd h3{font-size:1.05rem;line-height:1.25}
+.items{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.it{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 14px 8px 8px;border-radius:16px;border:1px solid var(--bd);background:transparent;color:var(--fg);font:inherit;font-size:.88rem;cursor:pointer;transition:transform .2s,border-color .25s}
+.it:hover{transform:translateX(5px);border-color:var(--fg)}
+.it.sel{color:var(--bg);border-color:transparent;background:linear-gradient(90deg,var(--a),var(--b))}
+.it.sel .ic{background:var(--bg);color:var(--fg);--ib:var(--bg)}
+.lb{display:flex;align-items:center;gap:10px;min-width:0}
+.it b{white-space:nowrap}
+.hot{font-style:normal;font-size:.62rem;padding:2px 8px;border-radius:99px;margin-left:6px;color:var(--bg);background:var(--fg);vertical-align:middle;white-space:nowrap}
+.it.sel .hot{background:var(--bg);color:var(--fg)}
+.note{color:var(--mut);font-size:.8rem;margin-bottom:14px}
+.card .btn{margin-top:auto;text-align:center;font-size:.9rem}
+.sc{align-self:start}
+.sh{display:flex;align-items:center;gap:14px;width:100%;padding:0;border:0;background:transparent;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.sh .chev{margin-left:auto}
+.shn small{display:block;color:var(--mut);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+.shn b{display:block;font-size:1.05rem;line-height:1.25}
+.shn em{font-style:normal;color:var(--mut);font-size:.8rem}
+.sb{padding-top:18px}
+.gt{font-size:.72rem;letter-spacing:.14em;color:var(--mut);font-weight:600;margin:14px 0 8px}
+.sc .it{padding:11px 14px}
+.sc.open .it{animation:qin .5s both;animation-delay:calc(var(--i)*45ms + 200ms)}
+.sb .btn{display:block;margin-top:16px;text-align:center;font-size:.9rem}
+.it b[data-q]::before{content:attr(data-q) "× ";opacity:.75}
+.cartb{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;align-items:center;gap:10px;padding:0 18px 0 16px;height:58px;border-radius:99px;border:0;cursor:pointer;color:var(--bg);background:linear-gradient(135deg,var(--a),var(--b));font:inherit;font-weight:600;box-shadow:0 10px 30px -10px var(--c);transition:transform .25s}
+.cartb:hover{transform:translateY(-3px)}.cartb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cartb span{min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:var(--bg);color:var(--fg);display:grid;place-items:center;font-size:.8rem}
+.cartb.pop{animation:cpop .45s}@keyframes cpop{40%{transform:scale(1.15)}}
+.cm{position:fixed;inset:0;z-index:60;visibility:hidden;transition:visibility .55s}.cm.open{visibility:visible}
+.cbk{position:absolute;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .45s}.cm.open .cbk{opacity:1}
+.cpn{position:absolute;right:0;top:0;bottom:0;width:min(430px,100%);display:flex;flex-direction:column;background:var(--bg);border-left:1px solid var(--bd);padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(100%);transition:transform .55s cubic-bezier(.7,0,.2,1)}.cm.open .cpn{transform:none}
+.cph{display:flex;align-items:center;gap:10px;margin-bottom:14px}.cph b{font-size:1.2rem;flex:1}.cph span{color:var(--mut);font-size:.85rem}
+.cll{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.cr{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--bd);border-radius:16px;background:var(--card)}
+.cri{flex:1;min-width:0}.cri b{display:block;font-size:.85rem;line-height:1.3}.cri small{color:var(--mut)}
+.qc{display:flex;align-items:center;gap:8px}.qc button,.rm{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--bd);background:transparent;color:var(--fg);font:inherit;cursor:pointer}.qc button:hover,.rm:hover{background:var(--fg);color:var(--bg)}
+.qc span{min-width:16px;text-align:center;font-weight:600}
+.ce{color:var(--mut);text-align:center;margin-top:40px;font-size:.9rem}
+.ct{display:flex;justify-content:space-between;font-size:1.15rem;margin:10px 0 14px}
+.cpn .btn{display:block;text-align:center}
+.clr{display:block;width:100%;margin-top:10px;background:transparent;border:0;color:var(--mut);font:inherit;font-size:.85rem;cursor:pointer;text-decoration:underline}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);opacity:0;padding:12px 22px;border-radius:99px;background:var(--fg);color:var(--bg);font-size:.85rem;font-weight:600;z-index:70;transition:opacity .3s,transform .4s;pointer-events:none;text-align:center;max-width:90%}.toast.on{opacity:1;transform:translate(-50%,0)}
+.empty{display:none;text-align:center;padding:50px 0;color:var(--mut)}
+.empty.on{display:block}
+.empty h3{color:var(--fg);margin-bottom:6px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:var(--bg);background:linear-gradient(135deg,var(--a),var(--b));animation:pf 2.4s infinite}
+.fab svg{width:28px;height:28px}
+@keyframes pf{0%{box-shadow:0 0 0 0 rgba(128,128,128,.6)}100%{box-shadow:0 0 0 22px transparent}}
+.col{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.7,0,.2,1)}.col>div{overflow:hidden;min-height:0}.open>.col{grid-template-rows:1fr}
+.fq{border:1px solid var(--bd);border-radius:26px;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);margin-bottom:50px;overflow:hidden;transition:box-shadow .4s}
+.fq.open{box-shadow:0 26px 50px -30px var(--fg)}
+.fqh,.qh{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;border:0;background:transparent;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.fqh{padding:22px 24px}.fqh small{display:block;color:var(--mut);font-size:.7rem;letter-spacing:.14em}.fqh b{font-size:1.2rem}
+.qh{padding:16px 18px;font-size:.95rem;font-weight:600}
+.chev{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);position:relative;transition:transform .4s,background .3s}
+.qh .chev{width:28px;height:28px}
+.chev::before,.chev::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;border-radius:2px;background:var(--fg);transform:translate(-50%,-50%);transition:transform .35s,background .3s}
+.chev::after{transform:translate(-50%,-50%) rotate(90deg)}
+.open>button>.chev{background:var(--fg);transform:rotate(180deg)}
+.open>button>.chev::before,.open>button>.chev::after{background:var(--bg)}
+.open>button>.chev::after{transform:translate(-50%,-50%) rotate(0)}
+.fl{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px}
+.qi{border:1px solid var(--bd);border-radius:18px;transition:border-color .3s,background .3s}
+.qi:hover{border-color:var(--c)}.qi.open{border-color:var(--fg);background:var(--card)}
+.fq.open .qi{animation:qin .6s both;animation-delay:calc(var(--i)*70ms + 150ms)}
+@keyframes qin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.qa{padding:0 18px 18px;color:var(--mut);font-size:.9rem}
+.qa p{margin-bottom:8px}.qa ul{padding-left:18px;margin:4px 0 10px}.qa li{margin-bottom:4px}.qa strong{color:var(--fg)}
+footer{text-align:center;color:var(--mut);font-size:.82rem;padding:20px 16px 90px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+</style>
 </head>
 <body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid"></div><canvas id="cv"></canvas></div>
+<div id="glow"></div><div id="bar"></div>
 
-    <header>
-        <h1 class="brand-title"><span>Demian's</span> service shop</h1>
-        <p class="price-note">Todos los precios son en MXN</p>
-    </header>
+<nav>
+  <div class="logo">Demian’s <span>service shop</span></div>
+  <div class="nr"><button class="tg" id="tg">Tema</button><a class="wa" id="wn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2z"/></svg>WhatsApp</a></div>
+</nav>
 
-    <div class="controls-wrapper">
-        <div class="controls-container">
-            <div class="search-box">
-                <input type="text" id="searchInput" class="search-input" placeholder="Buscar plataforma, seguidores..." onkeyup="filterProducts()">
-            </div>
-            <div class="categories-scroll" id="categoryFilters">
-                <button class="cat-btn active" onclick="setCategory('all', this)">Todo</button>
-                <button class="cat-btn" onclick="setCategory('seguidores', this)">Seguidores</button>
-                <button class="cat-btn" onclick="setCategory('cuentas', this)">Cuentas Completas</button>
-                <button class="cat-btn" onclick="setCategory('perfiles', this)">Perfiles Digitales</button>
-                <button class="cat-btn" onclick="setCategory('freefire', this)">Free Fire</button>
-                <button class="cat-btn" onclick="setCategory('otros', this)">Otros</button>
-            </div>
-        </div>
-    </div>
+<div class="aviso"><b>No realizas ninguna compra en la página!</b> Todas las compras se hacen directamente en el WhatsApp oficial de Demian. <a href="https://wa.me/526864303072" target="_blank" rel="noopener">(+52 686 430 3072)</a></div>
 
-    <div class="container">
+<header class="hero">
+  <div>
+    <span class="tag"><i></i>Todos los precios son en MXN</span>
+    <h1>Tus servicios digitales, <em>sin complicaciones</em></h1>
+    <p class="sub">Elige tu paquete, toca el botón y haz tu pedido directo por WhatsApp.</p>
+    <a class="btn" href="#cat">Ver catálogo</a>
+  </div>
+  <div class="scene"><div class="ring"></div><div class="ring r2"></div><div class="cube" id="cube"></div></div>
+</header>
 
-        <!-- Banner Oferta Combo -->
-        <div class="featured-banner" id="comboBanner">
-            <div>
-                <h3>Oferta exclusiva de combo</h3>
-                <p>Pase Booyah + 20 Cajas Evo</p>
-                <p class="banner-old">Precio en el juego: ~$258 MXN</p>
-                <p class="banner-save">Te ahorras más de $100 MXN comprando conmigo</p>
-            </div>
-            <div class="banner-right">
-                <span class="banner-price"><small>Precio contigo</small><br>$150 <small>MXN</small></span>
-                <a href="https://wa.me/526864303072?text=Me%20interesa%20el%20Combo%20Pase%20Booyah%20%2B%2020%20Cajas%20Evo" target="_blank" class="banner-btn">
-                    <i class="fa-brands fa-whatsapp"></i> Pedir Combo
-                </a>
-            </div>
-        </div>
+<div class="mq"><div id="mq"></div></div>
 
-        <!-- Catalogo -->
-        <div id="catalogGrid" class="products-grid">
+<section>
+  <div class="cs" id="cs"><div class="prism" id="prism"></div></div>
+  <div class="cd" id="cd"></div>
+</section>
 
-            <!-- SEGUIDORES INSTAGRAM -->
-            <div class="product-card" data-cat="seguidores" data-search="instagram seguidores internacionales 1000 2000 3000 4000 5000 10000 20000 30000 50000 100000">
-                <div>
-                    <div class="card-header">
-                        <span class="brand-name">Instagram</span>
-                        <span class="card-tag tag-seguidores">Redes Sociales</span>
-                    </div>
-                    <h3 class="product-title">Seguidores Internacionales Instagram</h3>
-                    <div class="price-list">
-                        <div class="price-item"><span class="price-label">1,000 seguidores</span><span class="price-value">$130</span></div>
-                        <div class="price-item"><span class="price-label">2,000 seguidores</span><span class="price-value">$200</span></div>
-                        <div class="price-item"><span class="price-label">3,000 seguidores</span><span class="price-value">$315</span></div>
-                        <div class="price-item"><span class="price-label">5,000 seguidores</span><span class="price-value">$475</span></div>
-                        <div class="price-item"><span class="price-label">10,000 seguidores</span><span class="price-value">$500</span></div>
-                        <div class="price-item"><span class="price-label">20,000 seguidores</span><span class="price-value">$1,300</span></div>
-                        <div class="price-item"><span class="price-label">30,000 seguidores</span><span class="price-value">$1,800</span></div>
-                        <div class="price-item"><span class="price-label">50,000 seguidores</span><span class="price-value">$3,400</span></div>
-                        <div class="price-item"><span class="price-label">100,000 seguidores</span><span class="price-value">$3,600</span></div>
-                    </div>
-                </div>
-                <div>
-                    <a href="https://wa.me/526864303072?text=Me%20interesan%20los%20Seguidores%20de%20Instagram" target="_blank" class="btn-order">
-                        <span><i class="fa-brands fa-whatsapp"></i> Pedir Paquete</span><strong>$130+</strong>
-                    </a>
-                </div>
-            </div>
-            <!-- PERFILES DIGITALES STREAMING (VIX, NETFLIX, SPOTIFY, CANVA, ETC) -->
-            <div class="product-card" data-cat="perfiles" data-search="vix vix premium netflix disney prime max universal paramount crunchyroll viki apple youtube spotify canva capcut duolingo game pass vpn">
-                <div>
-                    <div class="card-header">
-                        <span class="brand-name">Streaming & Apps</span>
-                        <span class="card-tag tag-perfiles">Perfiles Digitales</span>
-                    </div>
-                    <h3 class="product-title">Perfiles Digitales & Streaming</h3>
-                    <div class="price-list">
-                        <div class="price-item"><span class="price-label">ViX 1 Mes</span><span class="price-value">$10</span></div>
-                        <div class="price-item"><span class="price-label">ViX 3 Meses</span><span class="price-value">$20</span></div>
-                        <div class="price-item"><span class="price-label">ViX 12 Meses</span><span class="price-value">$35</span></div>
-                        <div class="price-item"><span class="price-label">Netflix 1 Mes</span><span class="price-value">$75</span></div>
-                        <div class="price-item"><span class="price-label">Disney+ 1 Mes</span><span class="price-value">$25</span></div>
-                        <div class="price-item"><span class="price-label">Prime Video 1 Mes</span><span class="price-value">$25</span></div>
-                        <div class="price-item"><span class="price-label">MAX Platino 1 Mes</span><span class="price-value">$25</span></div>
-                        <div class="price-item"><span class="price-label">Spotify Premium 1 Mes</span><span class="price-value">$75</span></div>
-                        <div class="price-item"><span class="price-label">Canva Pro 1 Mes</span><span class="price-value">$20</span></div>
-                        <div class="price-item"><span class="price-label">CapCut Pro 1 Mes</span><span class="price-value">$90</span></div>
-                    </div>
-                </div>
-                <div>
-                    <a href="https://wa.me/526864303072?text=Me%20interesa%20un%20Perfil%20Digital" target="_blank" class="btn-order">
-                        <span><i class="fa-brands fa-whatsapp"></i> Solicitar Perfil</span><strong>$10+</strong>
-                    </a>
-                </div>
-            </div>
-            <!-- CUENTAS COMPLETAS -->
-            <div class="product-card" data-cat="cuentas" data-search="cuentas completas netflix disney prime crunchyroll vix apple tv youtube familiar">
-                <div>
-                    <div class="card-header">
-                        <span class="brand-name">Streaming &amp; Apps</span>
-                        <span class="card-tag tag-cuentas">Cuentas Completas</span>
-                    </div>
-                    <h3 class="product-title">Cuentas Completas</h3>
-                    <div class="price-list">
-                        <div class="price-item"><span class="price-label">Netflix</span><span class="price-value">$280</span></div>
-                        <div class="price-item"><span class="price-label">Disney+</span><span class="price-value">$100</span></div>
-                        <div class="price-item"><span class="price-label">Prime Video</span><span class="price-value">$80</span></div>
-                        <div class="price-item"><span class="price-label">Crunchyroll</span><span class="price-value">$75</span></div>
-                        <div class="price-item"><span class="price-label">Crunchyroll 2 meses</span><span class="price-value">$135</span></div>
-                        <div class="price-item"><span class="price-label">ViX 1 mes</span><span class="price-value">$30</span></div>
-                        <div class="price-item"><span class="price-label">ViX 2 meses</span><span class="price-value">$50</span></div>
-                        <div class="price-item"><span class="price-label">ViX 12 meses</span><span class="price-value">$120</span></div>
-                        <div class="price-item"><span class="price-label">Apple TV+ 3 meses</span><span class="price-value">$120</span></div>
-                        <div class="price-item"><span class="price-label">YouTube Familiar 1 mes</span><span class="price-value">$70</span></div>
-                    </div>
-                </div>
-                <div>
-                    <a href="https://wa.me/526864303072?text=Me%20interesa%20una%20Cuenta%20Completa" target="_blank" class="btn-order">
-                        <span><i class="fa-brands fa-whatsapp"></i> Solicitar Cuenta</span><strong>$30+</strong>
-                    </a>
-                </div>
-            </div>
+<section id="cat">
+  <div class="tools">
+    <div class="sr"><input id="q" type="search" placeholder="Busca: Netflix, Disney, Free Fire…" aria-label="Buscar"></div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="empty" id="em"><h3>No encontramos resultados</h3><p>Intenta buscando con otra palabra clave.</p></div>
+  <div style="text-align:center;margin-bottom:50px"><a class="btn" id="wc" target="_blank" rel="noopener">Contacto Directo</a></div>
+</section>
+
+<section id="faq">
+  <div class="fq" id="fq">
+    <button class="fqh" id="fqh" aria-expanded="false"><span><small>¿TIENES DUDAS?</small><b>Preguntas frecuentes (FAQ’s)</b></span><i class="chev"></i></button>
+    <div class="col"><div><div class="fl" id="fql"></div></div></div>
+  </div>
+</section>
+
+<footer><p style="margin-bottom:6px;color:var(--fg)"><b>No realizas ninguna compra en la página!</b> Todas las compras se hacen directamente en el WhatsApp oficial de Demian. (+52 686 430 3072)</p>Demian’s service shop · Todos los precios son en MXN</footer>
+<a class="fab" id="wf" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2z"/></svg></a>
+
+<script>
+(function(){
+var N='526864303072',$=function(s){return document.querySelector(s)};
+function L(m){return 'https://wa.me/'+N+'?text='+encodeURIComponent(m)}
+function T(t,s){return '<text x="12" y="'+(s>9?16:15.5)+'" text-anchor="middle" font-size="'+s+'" font-weight="800" fill="currentColor" stroke="none">'+t+'</text>'}
+var I={
+ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/>',
+fb:'<path d="M14 8h2.5V4.5H14C11.5 4.5 10 6 10 8.5V11H7.5v3.5H10V21h3.5v-6.5h2.7l.6-3.5H13.5V9c0-.6.3-1 .5-1z" fill="currentColor" stroke="none"/>',
+nf:'<path d="M7 3h3l4 10V3h3v18h-3L10 11v10H7z" fill="currentColor" stroke="none"/>',
+ds:T('D+',10.5),vix:T('ViX',9),mx:T('MAX',8.5),atv:T('tv+',10),
+pv:T('prime',7).replace('y="15.5"','y="11"')+'<path d="M5 16c4 3 10 3 14 0"/>',
+sp:'<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path class="cut" d="M6.5 9.5c3.5-1 7.5-.7 11 1.2M7.2 12.7c3-.8 6-.5 8.7 1M7.8 15.6c2.5-.6 4.7-.4 7 .8"/>',
+cv:'<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><text class="cutf" x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800">C</text>',
+cc:'<path d="M4 7l8 5-8 5M20 7l-8 5 8 5"/>',
+cr:'<circle cx="12" cy="12" r="9"/><circle cx="13" cy="12" r="4" fill="currentColor" stroke="none"/>',
+yt:'<rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" stroke="none"/><path class="cutf" d="M10 9v6l5-3z"/>',
+ff:'<path d="M12 2c.8 4 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2 1-3.2 2-4.3 0 2 .8 2.6 1.4 2.2C10.5 9 10.2 5 12 2z" fill="currentColor" stroke="none"/>',
+gem:'<path d="M6 4h12l4 6-10 11L2 10zM2 10h20M9 4l3 6 3-6"/>',
+box:'<path d="M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/>',
+tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/>',
+acct:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
+function IC(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(I[k]||'')+'</svg>'}
+var ID='Requisito: ID del jugador. Verifica que el ID sea correcto antes de realizar tu pedido.';
+var D=[
 
 
-            <!-- FREE FIRE: Fragmentos Evo Universal (Sueltos) -->
-            <div class="product-card" data-cat="freefire" data-search="free fire fragmentos evo universal sueltos diamantes">
-                <div>
-                    <div class="card-header">
-                        <span class="brand-name">Free Fire</span>
-                        <span class="card-tag tag-freefire">Free Fire</span>
-                    </div>
-                    <h3 class="product-title">Fragmentos Evo Universal (Sueltos)</h3>
-                    <div class="price-list">
-                        <div class="price-item"><span class="price-label">50 fragmentos</span><span class="price-value">$85</span></div>
-                        <div class="price-item"><span class="price-label">100 fragmentos</span><span class="price-value">$165</span></div>
-                        <div class="price-item"><span class="price-label">200 fragmentos</span><span class="price-value">$300</span></div>
-                        <div class="price-item"><span class="price-label">500 fragmentos</span><span class="price-value">$710</span></div>
-                        <div class="price-item"><span class="price-label">2,000 fragmentos</span><span class="price-value">$2,500</span></div>
-                    </div>
-                    <p class="card-note">Requisito: ID del jugador.<br>Verifica que el ID sea correcto antes de realizar tu pedido.</p>
-                </div>
-                <div>
-                    <a href="https://wa.me/526864303072?text=Me%20interesan%20los%20Fragmentos%20Evo%20Sueltos%20de%20Free%20Fire" t
+
+
+{c:'Free Fire',k:'ff',rk:'gem',s:'Free Fire',t:'Fragmentos Evo Universal (Sueltos)',b:'Comprar Fragmentos',m:'Me interesan los Fragmentos Evo Sueltos de Free Fire',n:ID,it:[['50 fragmentos',85],['100 fragmentos',165],['200 fragmentos',300],['500 fragmentos',710],['2,000 fragmentos',2500]]},
+{c:'Free Fire',k:'ff',rk:'box',s:'Free Fire',t:'Fragmentos Evo Universal (Por Caja)',b:'Comprar Cajas',m:'Me interesan los Fragmentos Evo por Caja de Free Fire',n:ID,it:[['10 cajas',60],['20 cajas',115],['50 cajas',270],['100 cajas',520],['500 cajas',2300]]},
+{c:'Free Fire',k:'ff',s:'Free Fire',t:'Tarjeta Mensual',b:'Solicitar Tarjeta',m:'Me interesa la Tarjeta Mensual de Free Fire',it:[['Tarjeta mensual',200]]},
+{c:'Free Fire',k:'ff',s:'Free Fire',t:'Pase Booyah',b:'Solicitar Pase',m:'Me interesa el Pase Booyah de Free Fire',n:ID,it:[['Pase Booyah',50]]}
+];
+I.un=T('U',13);I.pm=T('P+',10);
+var S=[
+{n:'ViX',k:'vix',m:'Me interesa ViX',g:[['PERFILES',[['1 mes',10],['2 meses',15],['3 meses',25],['12 meses',50]]],['CUENTAS COMPLETAS',[['1 mes',35],['2 meses',65],['3 meses',90],['6 meses',120],['12 meses',160]]]]},
+{n:'HBO Max Platino',k:'mx',m:'Me interesa HBO Max Platino',g:[['PERFILES',[['1 mes',25],['2 meses',40],['3 meses',60],['12 meses',270]]],['CUENTAS COMPLETAS',[['1 mes',100]]]]},
+{n:'Disney Premium',k:'ds',m:'Me interesa Disney Premium',g:[['PERFILES',[['1 mes',30],['2 meses',45],['3 meses',65],['12 meses',320]]],['CUENTAS COMPLETAS',[['1 mes',160]]]]},
+{n:'Prime Video S/A',k:'pv',m:'Me interesa Prime Video S/A',g:[['PERFILES',[['1 mes',22],['2 meses',40],['3 meses',60],['6 meses',145],['12 meses',270]]],['CUENTAS COMPLETAS',[['1 mes',80],['1 año',500]]]]},
+{n:'Invitaciones a Canva Pro',k:'cv',m:'Me interesan las Invitaciones a Canva Pro',g:[['INVITACIÓN',[['1 mes',25],['2 meses',40],['3 meses',50],['12 meses',100],['Permanente',200]]]]},
+{n:'Netflix Premium',k:'nf',m:'Me interesa Netflix Premium',g:[['PERFILES',[['1 mes',110],['2 meses',180],['3 meses',250],['6 meses',500]]],['CUENTAS COMPLETAS',[['Mensual',310]]]]},
+{n:'Spotify',k:'sp',m:'Me interesa Spotify',g:[['',[['3 meses',220],['4 meses',280]]],['INVITACIÓN',[['1 mes',75]]]]},
+{n:'CapCut Pro',k:'cc',m:'Me interesa CapCut Pro',g:[['PERFIL',[['1 mes',50]]]],z:'<strong>Condiciones de uso:</strong> uso exclusivo en 1 solo dispositivo. Si la cuenta se bloquea por ingresar desde varios dispositivos, no hay garantía ni reposición. Al comprar, aceptas las condiciones de uso.'},
+{n:'Crunchyroll Mega Fan Premium',k:'cr',m:'Me interesa Crunchyroll Mega Fan Premium',g:[['PERFILES',[['1 mes',25],['2 meses',40],['3 meses',60],['6 meses',130],['12 meses',260]]],['CUENTAS COMPLETAS',[['1 mes',95],['2 meses',180]]]]},
+{n:'YouTube Premium',k:'yt',m:'Me interesa YouTube Premium',g:[['INDIVIDUAL (POR INVITACIÓN)',[['1 mes',35],['2 meses',60],['3 meses',90],['6 meses',120]],'En la invitación proporcionas tu correo. El correo no debe haber tenido YouTube Premium anteriormente. <strong>Si adquieres más de 1 mes, cada mes se renueva con un correo nuevo.</strong>'],['FAMILIAR (A TUS DATOS)',[['1 mes',75]],'<strong>Una vez enviada la invitación no hay cancelación ni cambio de correo.</strong>']]},
+{n:'Universal',k:'un',m:'Me interesa Universal',g:[['PERFILES',[['1 mes',35]]],['CUENTAS COMPLETAS',[['1 mes',100]]]]},
+{n:'Paramount+',k:'pm',m:'Me interesa Paramount+',g:[['PERFILES',[['1 mes',25],['2 meses',40],['6 meses',130],['12 meses',260]]]],z:'<strong>Cuentas completas agotadas.</strong>'}
+];
+var CH=['Todo','Streaming & Apps','Free Fire'],cat='Todo',q='';
+function P(n){return '$'+n.toLocaleString('en-US')}
+['#wn','#wf','#wc'].forEach(function(s){$(s).href=L('Quisiera más información')});
+
+$('#cube').innerHTML=['ds','cr','nf','sp','ff','yt'].map(function(k){return '<div class="fc">'+IC(k)+'</div>'}).join('');
+
+$('#mq').innerHTML=('<span>STREAMING<b>✦</b>CUENTAS COMPLETAS<b>✦</b>FREE FIRE<b>✦</b>PEDIDOS POR WHATSAPP<b>✦</b></span>').repeat(8);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+function BT(d){return d.b+' '+P(d.it[0][1])+(d.it.length>1?'+':'')}
+function render(){
+  var h='',k=0;
+  D.forEach(function(d,x){
+    var hay=(d.t+' '+d.s+' '+d.it.map(function(r){return r[0]}).join(' ')).toLowerCase();
+    if((cat!=='Todo'&&d.c!==cat)||(q&&hay.indexOf(q)<0))return;
+    k++;
+    h+='<article class="card" data-x="'+x+'" style="transition-delay:'+(k%3)*80+'ms"><div class="hd"><div class="ic ico">'+IC(d.k)+'</div><div><small>'+d.s+'</small><h3>'+d.t+'</h3></div></div><div class="items">'
+    +d.it.map(function(r,j){return '<button class="it" data-j="'+j+'"><span class="lb"><i class="ic">'+IC(r[2]||d.rk||d.k)+'</i><span>'+r[0]+(r[4]?'<em class="hot">El más pedido</em>':'')+'</span></span><b>'+P(r[1])+'</b></button>'}).join('')
+    +'</div>'+(d.n?'<p class="note">'+d.n+'</p>':'')
+    +'<a class="btn" target="_blank" rel="noopener" href="'+L(d.m)+'">'+BT(d)+'</a></article>';
+  });
+  var hs='';S.forEach(function(s,x){
+    var hay=(s.n+' '+s.g.map(function(g){return g[0]+' '+g[1].map(function(r){return r[0]}).join(' ')}).join(' ')).toLowerCase();
+    if((cat!=='Todo'&&cat!=='Streaming & Apps')||(q&&hay.indexOf(q)<0))return;
+    k++;var mn=1e9;s.g.forEach(function(g){g[1].forEach(function(r){mn=Math.min(mn,r[1])})});
+    hs+='<article class="card sc" data-s="'+x+'" style="transition-delay:'+(k%3)*80+'ms"><button class="sh" aria-expanded="false"><span class="ic ico">'+IC(s.k)+'</span><span class="shn"><small>Streaming &amp; Apps</small><b>'+s.n+'</b><em>Desde '+P(mn)+'</em></span><i class="chev"></i></button><div class="col"><div class="sb">'
+    +s.g.map(function(g,gi){return (g[0]?'<p class="gt">'+g[0]+'</p>':'')+'<div class="items">'+g[1].map(function(r,j){return '<button class="it" data-g="'+gi+'" data-j="'+j+'" style="--i:'+j+'"><span>'+r[0]+'</span><b>'+P(r[1])+'</b></button>'}).join('')+'</div>'+(g[2]?'<p class="note">'+g[2]+'</p>':'')}).join('')
+    +(s.z?'<p class="note">'+s.z+'</p>':'')+'<a class="btn" target="_blank" rel="noopener" href="'+L(s.m)+'">Pedir '+s.n+'</a></div></div></article>';
+  });
+  $('#cards').innerHTML=hs+h;$('#em').classList.toggle('on',!k);
+  document.querySelectorAll('.card').forEach(function(c){io.observe(c);if(!c.classList.contains('sc'))tilt(c)});sync();
+}
+function tilt(c){
+  c.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transition='box-shadow .3s';c.style.transform='perspective(800px) rotateY('+x*9+'deg) rotateX('+(-y*9)+'deg) translateY(-4px)'});
+  c.addEventListener('pointerleave',function(){c.style.transition='';c.style.transform=''});
+}
+$('#cards').addEventListener('click',function(e){
+  var hd=e.target.closest('.sh');if(hd){var cc=hd.parentNode,op=!cc.classList.contains('open');[].forEach.call(document.querySelectorAll('.sc.open'),function(z){z.classList.remove('open');z.firstChild.setAttribute('aria-expanded',false)});if(op){cc.classList.add('open');hd.setAttribute('aria-expanded',true)}return}
+  var b=e.target.closest('.it');if(!b)return;
+  var sc=b.closest('.sc');if(sc){var s=S[sc.dataset.s],gg=s.g[b.dataset.g],r2=gg[1][b.dataset.j],on2=b.classList.contains('sel'),a2=sc.querySelector('.btn');sc.querySelectorAll('.it').forEach(function(z){z.classList.remove('sel')});if(on2){a2.href=L(s.m);a2.textContent='Pedir '+s.n;return}b.classList.add('sel');a2.href=L(s.m+': '+(gg[0]?gg[0]+' - ':'')+r2[0]+' ('+P(r2[1])+' MXN)');a2.textContent='Pedir · '+P(r2[1]);return}
+  var c=b.closest('.card'),d=D[c.dataset.x],r=d.it[b.dataset.j],on=b.classList.contains('sel'),a=c.querySelector('.btn');
+  c.querySelectorAll('.it').forEach(function(z){z.classList.remove('sel')});
+  if(on){a.href=L(d.m);a.textContent=BT(d);return}
+  b.classList.add('sel');
+  a.href=L(d.m+': '+r[0]+' ('+P(r[1])+' MXN)');a.textContent=d.b+' · '+P(r[1]);
+});
+$('#chips').innerHTML=CH.map(function(c){return '<button class="chip'+(c==='Todo'?' on':'')+'">'+c+'</button>'}).join('');
+$('#chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;
+  document.querySelectorAll('.chip').forEach(function(z){z.classList.remove('on')});b.classList.add('on');cat=b.textContent;render()});
+$('#q').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();render()});
+render();
+var O=[
+{t:'Pase Booyah + 20 Cajas Evo',p:150,o:'Precio en el juego: ~$258 MXN',s:'Te ahorras más de $100 MXN comprando conmigo',i:[['ff','1x Pase Booyah'],['box','20x Cajas Evo']],c:'ff',m:'Me interesa el Combo Pase Booyah + 20 Cajas Evo'},
+{t:'Combo Gamer Inicial',p:110,o:'Precio en juego: ~$180 MXN',s:'Te ahorras cerca de $70 MXN comprando conmigo',i:[['ff','1x Pase Booyah'],['box','10x Cajas Evo']],c:'box',m:'Me interesa el Combo Gamer Inicial ($110 MXN)'},
+{t:'Combo Anime & Game',p:75,o:'Precio individual: ~$190 MXN',s:'Te ahorras cerca de $115 MXN comprando conmigo',i:[['ff','1x Pase Booyah'],['cr','1 Mes de Crunchyroll Premium (Perfil)']],c:'cr',m:'Me interesa el Combo Anime & Game ($75 MXN)'},
+{t:'Combo Evo Pro',p:200,o:'Precio en juego: ~$270 MXN',s:'Te ahorras cerca de $70 MXN comprando conmigo',i:[['ff','1x Pase Booyah'],['gem','100x Fragmentos Evo (directos a tu ID)']],c:'gem',m:'Me interesa el Combo Evo Pro ($200 MXN)'}
+];
+var pr=$('#prism'),cd=$('#cd'),cs=$('#cs'),n=0,z=0,hov=0,tm;
+pr.innerHTML=O.map(function(o,oi){return '<div class="combo"><div class="fi"><div><small>OFERTA EXCLUSIVA DE COMBO</small><h2>'+o.t+'</h2><ul class="inc">'+o.i.map(function(r){return '<li><i class="ic">'+IC(r[0])+'</i>'+r[1]+'</li>'}).join('')+'</ul><p class="old">'+o.o+'</p><p style="opacity:.85;font-size:.9rem">'+o.s+'</p><p style="margin-top:14px;font-size:.8rem;opacity:.8">Precio contigo</p><div class="big">$<span>'+o.p+'</span> MXN</div><a class="btn addc" href="#" data-i="'+oi+'">Agregar al carrito</a></div><div class="coinw"><div class="coin"><div class="cf">'+IC(o.c)+'</div><div class="cf bk">$'+o.p+'</div></div></div></div></div>'}).join('');
+cd.innerHTML='<button class="cdb" data-d="-1" aria-label="Anterior">‹</button>'+O.map(function(o,i){return '<button class="dot" data-i="'+i+'" aria-label="Oferta '+(i+1)+'"></button>'}).join('')+'<button class="cdb" data-d="1" aria-label="Siguiente">›</button>';
+var fs=pr.children;
+function cnt(el,v){var t0=performance.now();(function f(t){var p=Math.min((t-t0)/1100,1);el.textContent=Math.round(v*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+function upd(c){var i=((n%4)+4)%4;pr.style.transform='translateZ('+(-z)+'px) rotateY('+n*90+'deg)';[].forEach.call(cd.querySelectorAll('.dot'),function(d,k){d.classList.toggle('on',k===i)});if(c)cnt(fs[i].querySelector('.big span'),O[i].p)}
+function lay(){z=pr.offsetWidth/2;var h=0;[].forEach.call(fs,function(f,i){f.style.transform='rotateY('+(-i*90)+'deg) translateZ('+z+'px)';h=Math.max(h,f.querySelector('.fi').offsetHeight)});pr.style.height=(h+68)+'px';upd(0)}
+function rt(){clearInterval(tm);tm=setInterval(function(){if(!hov&&!document.hidden)go(1)},5500)}
+function go(d){n+=d;upd(1);rt()}
+cd.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.d)return go(+b.dataset.d);var d=((+b.dataset.i-n)%4+4)%4;go(d>2?d-4:d)});
+cs.addEventListener('mouseenter',function(){hov=1});cs.addEventListener('mouseleave',function(){hov=0});
+var sx=0;cs.addEventListener('pointerdown',function(e){sx=e.clientX});cs.addEventListener('pointerup',function(e){var dx=e.clientX-sx;if(Math.abs(dx)>50)go(dx>0?1:-1)});
+addEventListener('resize',lay);lay();upd(1);rt();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lay);
+
+var FQ=[
+['¿Qué es un perfil?','<p>Un perfil es tu espacio personal e individual dentro de la plataforma. Este perfil forma parte de una cuenta principal que cuenta con una suscripción activa y vigente.</p>'],
+['¿Qué es una cuenta completa?','<p>Es una cuenta en la que tienes el control total como único propietario. Se te entrega el correo electrónico y la contraseña principal, lo que te permite administrar la cuenta y crear múltiples perfiles para compartir los beneficios de la suscripción con familiares o amigos.</p>'],
+['¿Cómo funcionan los perfiles y las cuentas que adquiero?','<p>Una vez realizada tu compra, te proporcionamos los accesos (correo y contraseña) de la cuenta o perfil correspondiente. Todas las suscripciones se entregan activas y completamente listas para usarse desde el primer momento.</p>'],
+['¿Cómo funcionan las invitaciones a YouTube Premium?','<p>Te enviaremos una invitación a tu correo electrónico para que te unas a un grupo familiar de YouTube. Para que la invitación funcione correctamente, el correo proporcionado no debe haber tenido una suscripción activa a YouTube Premium anteriormente.</p>'],
+
+['¿Qué métodos de pago aceptan?','<p>Por ahora nuestros métodos de pago disponibles son:</p><p><strong>Mercado Libre:</strong></p><ul><li>Tarjetas de crédito y débito (Visa, Mastercard, Amex — incluye tarjetas internacionales por Link de Pago).</li><li>Pagos a meses sin intereses (MSI) y Mercado Crédito.</li><li>Transferencias bancarias (SPEI).</li><li>Efectivo en caja de tiendas (OXXO, 7-Eleven, Farmacias del Ahorro, etc.).</li><li>Saldo acumulado en la app de Mercado Pago.</li></ul><p><strong>Spin by OXXO:</strong></p><ul><li>Transferencias bancarias directas (SPEI vía CLABE interbancaria).</li><li>Depósitos en efectivo (directo en cajas de tiendas OXXO).</li><li>Envíos entre usuarios Spin (a través de app o código QR).</li><li>Remesas internacionales (para recibir dinero desde EE. UU. mediante Western Union, Félix Pago, etc.).</li></ul>']
+];
+var fq=$('#fq'),fl=$('#fql');
+fl.innerHTML=FQ.map(function(f,i){return '<div class="qi" style="--i:'+i+'"><button class="qh" aria-expanded="false"><span>'+f[0]+'</span><i class="chev"></i></button><div class="col"><div><div class="qa">'+f[1]+'</div></div></div></div>'}).join('');
+$('#fqh').addEventListener('click',function(){var o=fq.classList.toggle('open');this.setAttribute('aria-expanded',o)});
+fl.addEventListener('click',function(e){var h=e.target.closest('.qh');if(!h)return;var it=h.parentNode,o=!it.classList.contains('open');[].forEach.call(fl.children,function(c){c.classList.remove('open');c.firstChild.setAttribute('aria-expanded',false)});if(o){it.classList.add('open');h.setAttribute('aria-expanded',true)}});
+var C={},LIM=5,tT;
+document.body.insertAdjacentHTML('beforeend','<button class="cartb" id="cb" aria-label="Abrir carrito"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7zM9 7a3 3 0 0 1 6 0"/></svg>Carrito<span id="ccnt">0</span></button><div class="toast" id="tt"></div><div class="cm" id="cm"><div class="cbk" id="cbk"></div><aside class="cpn"><div class="cph"><b>Tu carrito</b><span id="cpc">0/5</span><button class="cdb" id="cx" aria-label="Cerrar">×</button></div><div class="cll" id="cl"></div><div><p class="ce" style="margin:0;text-align:left;font-size:.78rem">Máximo 5 productos por compra.</p><div class="ct"><span>Total</span><b id="ctt">$0</b></div><a class="btn" id="cw" target="_blank" rel="noopener">Pedir por WhatsApp</a><button class="clr" id="cclr">Vaciar carrito</button></div></aside></div>');
+function toast(m){var t=$('#tt');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('on')},2000)}
+function tot(){var t=0;for(var k in C)t+=C[k].q;return t}
+function add(k,nm,p){if(tot()>=LIM){toast('Máximo 5 productos por compra');return}if(C[k])C[k].q++;else C[k]={n:nm,p:p,q:1};var b=$('#cb');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');toast('Agregado al carrito ('+tot()+'/'+LIM+')');cup()}
+function sync(){if(!C)return;document.querySelectorAll('#cards .it').forEach(function(b){var c=b.closest('.card'),k=c.dataset.s!==undefined?'s'+c.dataset.s+'-'+b.dataset.g+'-'+b.dataset.j:'d'+c.dataset.x+'-'+b.dataset.j,i=C[k],p=b.querySelector('b');b.classList.toggle('sel',!!i);if(i)p.dataset.q=i.q;else delete p.dataset.q})}
+function cup(){var t=tot(),sum=0,h='',ln=[];for(var k in C){var i=C[k];sum+=i.p*i.q;ln.push('• '+i.q+'x '+i.n+' ('+P(i.p)+' c/u)');h+='<div class="cr"><div class="cri"><b>'+i.n+'</b><small>'+P(i.p)+' c/u</small></div><div class="qc"><button data-a="-" data-k="'+k+'" aria-label="Quitar uno">−</button><span>'+i.q+'</span><button data-a="+" data-k="'+k+'" aria-label="Agregar uno">+</button></div><button class="rm" data-a="x" data-k="'+k+'" aria-label="Eliminar">×</button></div>'}
+  $('#cl').innerHTML=h||'<p class="ce">Tu carrito está vacío. Toca un precio del catálogo para agregarlo.</p>';
+  $('#ccnt').textContent=t;$('#cpc').textContent=t+'/'+LIM;$('#ctt').textContent=P(sum);
+  var w=$('#cw');w.style.display=t?'block':'none';$('#cclr').style.display=t?'block':'none';
+  w.href=L('Hola, quiero hacer este pedido:\n'+ln.join('\n')+'\n\nTotal: '+P(sum)+' MXN');sync()}
+$('#cards').addEventListener('click',function(e){var b=e.target.closest('.it');if(!b)return;e.stopPropagation();var c=b.closest('.card'),k,nm,p,r;
+  if(c.dataset.s!==undefined){var s=S[c.dataset.s],gg=s.g[b.dataset.g];r=gg[1][b.dataset.j];k='s'+c.dataset.s+'-'+b.dataset.g+'-'+b.dataset.j;nm=s.n+' - '+(gg[0]?gg[0]+' - ':'')+r[0]}
+  else{var d=D[c.dataset.x];r=d.it[b.dataset.j];k='d'+c.dataset.x+'-'+b.dataset.j;nm=d.t+' - '+r[0]}
+  add(k,nm,r[1])},true);
+cs.addEventListener('click',function(e){var a=e.target.closest('.addc');if(!a)return;e.preventDefault();var o=O[a.dataset.i];add('c'+a.dataset.i,(/^Combo/.test(o.t)?'':'Combo ')+o.t,o.p)});
+$('#cl').addEventListener('click',function(e){var b=e.target.closest('button'),it=b&&C[b.dataset.k];if(!it)return;if(b.dataset.a==='+'){if(tot()>=LIM)return toast('Máximo 5 productos por compra');it.q++}else if(b.dataset.a==='-'){it.q--;if(it.q<1)delete C[b.dataset.k]}else delete C[b.dataset.k];cup()});
+function cls(){$('#cm').classList.remove('open')}
+$('#cb').addEventListener('click',function(){$('#cm').classList.add('open')});
+$('#cx').addEventListener('click',cls);$('#cbk').addEventListener('click',cls);addEventListener('keydown',function(e){if(e.key==='Escape')cls()});
+$('#cclr').addEventListener('click',function(){C={};cup()});
+cup();
+var root=document.documentElement,dm=matchMedia('(prefers-color-scheme: dark)').matches,pc;
+function th(){root.dataset.theme=dm?'dark':'light';pc=dm?'rgba(255,255,255,.5)':'rgba(0,0,0,.4)';$('#tg').textContent=dm?'Modo claro':'Modo oscuro'}
+th();$('#tg').addEventListener('click',function(){dm=!dm;th()});
+var g=$('#glow');addEventListener('pointermove',function(e){g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+addEventListener('scroll',function(){var h=document.documentElement;$('#bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1))*100+'%'},{passive:true});
+var cv=$('#cv'),x=cv.getContext('2d'),Q=[],W,H;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+for(var i=0;i<50;i++)Q.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.6,vx:(Math.random()-.5)*.3,vy:-Math.random()*.4-.1});
+(function d(){x.clearRect(0,0,W,H);x.fillStyle=pc;Q.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);x.fill()});requestAnimationFrame(d)})();
+})();
+</script>
+</body>
+</html>
