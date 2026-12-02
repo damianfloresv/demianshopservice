@@ -260,10 +260,9 @@ var D=[
 
 
 
-{c:'Free Fire',k:'ff',rk:'gem',s:'Free Fire',t:'Fragmentos Evo Universal (Sueltos)',b:'Comprar Fragmentos',m:'Me interesan los Fragmentos Evo Sueltos de Free Fire',n:ID,it:[['50 fragmentos',85],['100 fragmentos',165],['200 fragmentos',300],['500 fragmentos',710],['2,000 fragmentos',2500]]},
-{c:'Free Fire',k:'ff',rk:'box',s:'Free Fire',t:'Fragmentos Evo Universal (Por Caja)',b:'Comprar Cajas',m:'Me interesan los Fragmentos Evo por Caja de Free Fire',n:ID,it:[['10 cajas',60],['20 cajas',115],['50 cajas',270],['100 cajas',520],['500 cajas',2300]]},
-{c:'Free Fire',k:'ff',s:'Free Fire',t:'Tarjeta Mensual',b:'Solicitar Tarjeta',m:'Me interesa la Tarjeta Mensual de Free Fire',it:[['Tarjeta mensual',200]]},
-{c:'Free Fire',k:'ff',s:'Free Fire',t:'Pase Booyah',b:'Solicitar Pase',m:'Me interesa el Pase Booyah de Free Fire',n:ID,it:[['Pase Booyah',50]]}
+{c:'Free Fire',k:'ff',rk:'gem',s:'Free Fire',t:'Fragmentos Evo Universal (Sueltos)',b:'Comprar Fragmentos',m:'Me interesan los Fragmentos Evo Sueltos de Free Fire',n:ID,it:[['50 fragmentos',85],['100 fragmentos',150],['200 fragmentos',300],['500 fragmentos',650],['2,000 fragmentos',2250]]},
+{c:'Free Fire',k:'ff',rk:'box',s:'Free Fire',t:'Fragmentos Evo Universal (Por Caja)',b:'Comprar Cajas',m:'Me interesan los Fragmentos Evo por Caja de Free Fire',n:ID,it:[['10 cajas',65],['20 cajas',110],['50 cajas',270],['100 cajas',450],['500 cajas',2100]]},
+{c:'Free Fire',k:'ff',s:'Free Fire',t:'Pase Booyah',b:'Solicitar Pase',m:'Me interesa el Pase Booyah de Free Fire',n:ID,it:[['Pase Booyah',45]]}
 ];
 I.un=T('U',13);I.pm=T('P+',10);
 var S=[
@@ -332,20 +331,23 @@ $('#q').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase
 render();
 var O=[
 {t:'Pase Booyah + 20 Cajas Evo',p:150,o:'Precio en el juego: ~$258 MXN',s:'Te ahorras más de $100 MXN comprando conmigo',i:[['ff','1x Pase Booyah'],['box','20x Cajas Evo']],c:'ff',m:'Me interesa el Combo Pase Booyah + 20 Cajas Evo'},
-{t:'Combo Gamer Inicial',p:110,o:'Precio en juego: ~$180 MXN',s:'Te ahorras cerca de $70 MXN comprando conmigo',i:[['ff','1x Pase Booyah'],['box','10x Cajas Evo']],c:'box',m:'Me interesa el Combo Gamer Inicial ($110 MXN)'},
-{t:'Combo Anime & Game',p:75,o:'Precio individual: ~$190 MXN',s:'Te ahorras cerca de $115 MXN comprando conmigo',i:[['ff','1x Pase Booyah'],['cr','1 Mes de Crunchyroll Premium (Perfil)']],c:'cr',m:'Me interesa el Combo Anime & Game ($75 MXN)'},
-{t:'Combo Evo Pro',p:200,o:'Precio en juego: ~$270 MXN',s:'Te ahorras cerca de $70 MXN comprando conmigo',i:[['ff','1x Pase Booyah'],['gem','100x Fragmentos Evo (directos a tu ID)']],c:'gem',m:'Me interesa el Combo Evo Pro ($200 MXN)'}
+{t:'Combo Gamer Inicial',p:100,o:'Precio en juego: ~$180 MXN',s:'Te ahorras $80 MXN comprando conmigo',i:[['ff','1x Pase Booyah'],['box','10x Cajas Evo']],c:'box',m:'Me interesa el Combo Gamer Inicial ($100 MXN)'},
+{t:'Combo Anime & Game',p:65,o:'Precio individual: ~$190 MXN',s:'Te ahorras $125 MXN comprando conmigo',i:[['ff','1x Pase Booyah'],['cr','1 Mes de Crunchyroll Premium (Perfil)']],c:'cr',m:'Me interesa el Combo Anime & Game ($65 MXN)'},
+{t:'Combo Evo Pro',p:180,o:'Precio en juego: ~$270 MXN',s:'Te ahorras $90 MXN comprando conmigo',i:[['ff','1x Pase Booyah'],['gem','100x Fragmentos Evo (directos a tu ID)']],c:'gem',m:'Me interesa el Combo Evo Pro ($180 MXN)'},
+{t:'Combo Evo Máximo',p:2150,o:'Precio por separado: $2,295 MXN',s:'Te ahorras $145 MXN comprando el combo',i:[['ff','1x Pase Booyah'],['gem','2,000x Fragmentos Evo (directos a tu ID)']],c:'gem',m:'Me interesa el Combo Evo Máximo ($2,150 MXN)'},
+{t:'Combo Cajas Pro',p:460,o:'Precio por separado: $495 MXN',s:'Te ahorras $35 MXN comprando el combo',i:[['ff','1x Pase Booyah'],['box','100x Cajas Evo']],c:'box',m:'Me interesa el Combo Cajas Pro ($460 MXN)'},
+{t:'Combo Gamer + Anime',p:330,o:'Precio por separado: $370 MXN',s:'Te ahorras $40 MXN comprando el combo',i:[['ff','1x Pase Booyah'],['gem','200x Fragmentos Evo (directos a tu ID)'],['cr','1 Mes de Crunchyroll Premium (Perfil)']],c:'cr',m:'Me interesa el Combo Gamer + Anime ($330 MXN)'}
 ];
 var pr=$('#prism'),cd=$('#cd'),cs=$('#cs'),n=0,z=0,hov=0,tm;
 pr.innerHTML=O.map(function(o,oi){return '<div class="combo"><div class="fi"><div><small>OFERTA EXCLUSIVA DE COMBO</small><h2>'+o.t+'</h2><ul class="inc">'+o.i.map(function(r){return '<li><i class="ic">'+IC(r[0])+'</i>'+r[1]+'</li>'}).join('')+'</ul><p class="old">'+o.o+'</p><p style="opacity:.85;font-size:.9rem">'+o.s+'</p><p style="margin-top:14px;font-size:.8rem;opacity:.8">Precio contigo</p><div class="big">$<span>'+o.p+'</span> MXN</div><a class="btn addc" href="#" data-i="'+oi+'">Agregar al carrito</a></div><div class="coinw"><div class="coin"><div class="cf">'+IC(o.c)+'</div><div class="cf bk">$'+o.p+'</div></div></div></div></div>'}).join('');
 cd.innerHTML='<button class="cdb" data-d="-1" aria-label="Anterior">‹</button>'+O.map(function(o,i){return '<button class="dot" data-i="'+i+'" aria-label="Oferta '+(i+1)+'"></button>'}).join('')+'<button class="cdb" data-d="1" aria-label="Siguiente">›</button>';
 var fs=pr.children;
 function cnt(el,v){var t0=performance.now();(function f(t){var p=Math.min((t-t0)/1100,1);el.textContent=Math.round(v*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
-function upd(c){var i=((n%4)+4)%4;pr.style.transform='translateZ('+(-z)+'px) rotateY('+n*90+'deg)';[].forEach.call(cd.querySelectorAll('.dot'),function(d,k){d.classList.toggle('on',k===i)});if(c)cnt(fs[i].querySelector('.big span'),O[i].p)}
-function lay(){z=pr.offsetWidth/2;var h=0;[].forEach.call(fs,function(f,i){f.style.transform='rotateY('+(-i*90)+'deg) translateZ('+z+'px)';h=Math.max(h,f.querySelector('.fi').offsetHeight)});pr.style.height=(h+68)+'px';upd(0)}
+function upd(c){var A=360/O.length,i=((n%O.length)+O.length)%O.length;pr.style.transform='translateZ('+(-z)+'px) rotateY('+n*A+'deg)';[].forEach.call(cd.querySelectorAll('.dot'),function(d,k){d.classList.toggle('on',k===i)});if(c)cnt(fs[i].querySelector('.big span'),O[i].p)}
+function lay(){var A=360/O.length;z=(pr.offsetWidth/2)/Math.tan(Math.PI/O.length);var h=0;[].forEach.call(fs,function(f,i){f.style.transform='rotateY('+(-i*A)+'deg) translateZ('+z+'px)';h=Math.max(h,f.querySelector('.fi').offsetHeight)});pr.style.height=(h+68)+'px';upd(0)}
 function rt(){clearInterval(tm);tm=setInterval(function(){if(!hov&&!document.hidden)go(1)},5500)}
 function go(d){n+=d;upd(1);rt()}
-cd.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.d)return go(+b.dataset.d);var d=((+b.dataset.i-n)%4+4)%4;go(d>2?d-4:d)});
+cd.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.d)return go(+b.dataset.d);var d=((+b.dataset.i-n)%O.length+O.length)%O.length;go(d>O.length/2?d-O.length:d)});
 cs.addEventListener('mouseenter',function(){hov=1});cs.addEventListener('mouseleave',function(){hov=0});
 var sx=0;cs.addEventListener('pointerdown',function(e){sx=e.clientX});cs.addEventListener('pointerup',function(e){var dx=e.clientX-sx;if(Math.abs(dx)>50)go(dx>0?1:-1)});
 addEventListener('resize',lay);lay();upd(1);rt();
