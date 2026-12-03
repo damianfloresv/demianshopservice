@@ -207,7 +207,7 @@ footer{text-align:center;color:var(--mut);font-size:.82rem;padding:20px 16px 90p
 
 <div class="mq"><div id="mq"></div></div>
 
-<section>
+<section id="combos">
   <div class="cs" id="cs"><div class="prism" id="prism"></div></div>
   <div class="cd" id="cd"></div>
 </section>
@@ -329,7 +329,8 @@ $('#chips').addEventListener('click',function(e){var b=e.target.closest('.chip')
   document.querySelectorAll('.chip').forEach(function(z){z.classList.remove('on')});b.classList.add('on');cat=b.textContent;render()});
 $('#q').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();render()});
 render();
-var O=[
+var O=[];
+/* COMBOS GUARDADOS — para reactivar un combo, mueve su línea de aquí dentro de O=[...] y la sección reaparece sola:
 {t:'Pase Booyah + 20 Cajas Evo',p:150,o:'Precio en el juego: ~$258 MXN',s:'Te ahorras más de $100 MXN comprando conmigo',i:[['ff','1x Pase Booyah'],['box','20x Cajas Evo']],c:'ff',m:'Me interesa el Combo Pase Booyah + 20 Cajas Evo'},
 {t:'Combo Gamer Inicial',p:100,o:'Precio en juego: ~$180 MXN',s:'Te ahorras $80 MXN comprando conmigo',i:[['ff','1x Pase Booyah'],['box','10x Cajas Evo']],c:'box',m:'Me interesa el Combo Gamer Inicial ($100 MXN)'},
 {t:'Combo Anime & Game',p:65,o:'Precio individual: ~$190 MXN',s:'Te ahorras $125 MXN comprando conmigo',i:[['ff','1x Pase Booyah'],['cr','1 Mes de Crunchyroll Premium (Perfil)']],c:'cr',m:'Me interesa el Combo Anime & Game ($65 MXN)'},
@@ -337,7 +338,7 @@ var O=[
 {t:'Combo Evo Máximo',p:2150,o:'Precio por separado: $2,295 MXN',s:'Te ahorras $145 MXN comprando el combo',i:[['ff','1x Pase Booyah'],['gem','2,000x Fragmentos Evo (directos a tu ID)']],c:'gem',m:'Me interesa el Combo Evo Máximo ($2,150 MXN)'},
 {t:'Combo Cajas Pro',p:460,o:'Precio por separado: $495 MXN',s:'Te ahorras $35 MXN comprando el combo',i:[['ff','1x Pase Booyah'],['box','100x Cajas Evo']],c:'box',m:'Me interesa el Combo Cajas Pro ($460 MXN)'},
 {t:'Combo Gamer + Anime',p:330,o:'Precio por separado: $370 MXN',s:'Te ahorras $40 MXN comprando el combo',i:[['ff','1x Pase Booyah'],['gem','200x Fragmentos Evo (directos a tu ID)'],['cr','1 Mes de Crunchyroll Premium (Perfil)']],c:'cr',m:'Me interesa el Combo Gamer + Anime ($330 MXN)'}
-];
+*/
 var pr=$('#prism'),cd=$('#cd'),cs=$('#cs'),n=0,z=0,hov=0,tm;
 pr.innerHTML=O.map(function(o,oi){return '<div class="combo"><div class="fi"><div><small>OFERTA EXCLUSIVA DE COMBO</small><h2>'+o.t+'</h2><ul class="inc">'+o.i.map(function(r){return '<li><i class="ic">'+IC(r[0])+'</i>'+r[1]+'</li>'}).join('')+'</ul><p class="old">'+o.o+'</p><p style="opacity:.85;font-size:.9rem">'+o.s+'</p><p style="margin-top:14px;font-size:.8rem;opacity:.8">Precio contigo</p><div class="big">$<span>'+o.p+'</span> MXN</div><a class="btn addc" href="#" data-i="'+oi+'">Agregar al carrito</a></div><div class="coinw"><div class="coin"><div class="cf">'+IC(o.c)+'</div><div class="cf bk">$'+o.p+'</div></div></div></div></div>'}).join('');
 cd.innerHTML='<button class="cdb" data-d="-1" aria-label="Anterior">‹</button>'+O.map(function(o,i){return '<button class="dot" data-i="'+i+'" aria-label="Oferta '+(i+1)+'"></button>'}).join('')+'<button class="cdb" data-d="1" aria-label="Siguiente">›</button>';
@@ -350,8 +351,7 @@ function go(d){n+=d;upd(1);rt()}
 cd.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.d)return go(+b.dataset.d);var d=((+b.dataset.i-n)%O.length+O.length)%O.length;go(d>O.length/2?d-O.length:d)});
 cs.addEventListener('mouseenter',function(){hov=1});cs.addEventListener('mouseleave',function(){hov=0});
 var sx=0;cs.addEventListener('pointerdown',function(e){sx=e.clientX});cs.addEventListener('pointerup',function(e){var dx=e.clientX-sx;if(Math.abs(dx)>50)go(dx>0?1:-1)});
-addEventListener('resize',lay);lay();upd(1);rt();
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lay);
+if(!O.length){var sc=document.getElementById('combos');if(sc)sc.style.display='none'}else{addEventListener('resize',lay);lay();upd(1);rt();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lay)}
 
 var FQ=[
 ['¿Qué es un perfil?','<p>Un perfil es tu espacio personal e individual dentro de la plataforma. Este perfil forma parte de una cuenta principal que cuenta con una suscripción activa y vigente.</p>'],
