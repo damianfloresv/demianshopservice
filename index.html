@@ -329,6 +329,20 @@ $('#chips').addEventListener('click',function(e){var b=e.target.closest('.chip')
   document.querySelectorAll('.chip').forEach(function(z){z.classList.remove('on')});b.classList.add('on');cat=b.textContent;render()});
 $('#q').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();render()});
 render();
+/* Precios en vivo desde Google Sheet (respaldo: precios incrustados arriba) */
+(function(){
+var SID='1pWqiWh3YRN8adb_kTcapBBXdE3vEI_yC6EcF_EbA-to';
+function csv(t){var rows=[],row=[],cur='',q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){cur+='"';i++}else q=false}else cur+=c}else if(c=='"')q=true;else if(c==','){row.push(cur);cur=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(cur);cur='';rows.push(row);row=[]}else cur+=c}if(cur||row.length){row.push(cur);rows.push(row)}return rows}
+function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')}
+function gkey(g){g=norm(g);if(g.indexOf('individual')>=0)return'individual';if(g.indexOf('familiar')>=0)return'familiar';if(g.indexOf('perfil')>=0)return'perfil';if(g.indexOf('cuenta')>=0)return'cuenta';if(g.indexOf('invitacion')>=0)return'invitacion';return'plan'}
+function dkey(d){d=norm(d);return d=='mensual'?'1mes':d}
+function price(v){var n=parseFloat((''+v).replace(/[^0-9.]/g,''));return isFinite(n)&&n>0?n:null}
+function applyStreaming(rows){var ch=0;rows.slice(1).forEach(function(r){var p=price(r[3]);if(!p)return;var s=null;S.forEach(function(x){if(norm(x.n)==norm(r[0]))s=x});if(!s)return;var g=null;s.g.forEach(function(x){if(gkey(x[0])==gkey(r[1]))g=x});if(!g&&s.g.length==1)g=s.g[0];if(!g)return;var dk=dkey(r[2]),it=null;g[1].forEach(function(x){if(dkey(x[0])==dk)it=x});if(!it&&!dk&&g[1].length==1)it=g[1][0];if(it&&it[1]!=p){it[1]=p;ch++}});return ch}
+function applyFF(rows){var ch=0;rows.slice(1).forEach(function(r){var p=price(r[2]);if(!p)return;var prod=norm(r[0]),d=null;D.forEach(function(x){var t=norm(x.t);if(prod.indexOf('fragmentos')>=0&&t.indexOf('sueltos')>=0)d=x;else if(prod.indexOf('cajas')>=0&&t.indexOf('caja')>=0)d=x;else if(prod.indexOf('booyah')>=0&&t.indexOf('booyah')>=0)d=x});if(!d)return;var qty=(''+r[1]).replace(/[^0-9]/g,''),it=null;d.it.forEach(function(x){if(x[0].replace(/[^0-9]/g,'')==qty)it=x});if(!it&&d.it.length==1)it=d.it[0];if(it&&it[1]!=p){it[1]=p;ch++}});return ch}
+function get(sheet){var ctl=('AbortController'in window)?new AbortController():null,tm=ctl?setTimeout(function(){ctl.abort()},6000):0;return fetch('https://docs.google.com/spreadsheets/d/'+SID+'/gviz/tq?tqx=out:csv&sheet='+encodeURIComponent(sheet),ctl?{signal:ctl.signal}:{}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){clearTimeout(tm);return csv(t)})}
+if(!window.fetch)return;
+Promise.allSettled([get('Streaming'),get('Free Fire')]).then(function(res){var ch=0;if(res[0].status=='fulfilled')ch+=applyStreaming(res[0].value);if(res[1].status=='fulfilled')ch+=applyFF(res[1].value);if(ch)render()}).catch(function(){});
+})();
 var O=[];
 /* COMBOS GUARDADOS — para reactivar un combo, mueve su línea de aquí dentro de O=[...] y la sección reaparece sola:
 {t:'Pase Booyah + 20 Cajas Evo',p:150,o:'Precio en el juego: ~$258 MXN',s:'Te ahorras más de $100 MXN comprando conmigo',i:[['ff','1x Pase Booyah'],['box','20x Cajas Evo']],c:'ff',m:'Me interesa el Combo Pase Booyah + 20 Cajas Evo'},
